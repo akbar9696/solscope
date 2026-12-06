@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolScope — Solana Perps &amp; Prediction Markets</title>
+<meta name="description" content="SolScope: Solana perps and prediction markets, side by side. Read-only terminal, no wallet, live public data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">SolScope<span class="cursor">_</span></div>
+    <div class="tagline">Solana perps &amp; prediction markets, side by side</div>
+  </div>
+  <div class="top-right">
+    <div class="clock" title="Waktu Indonesia Barat (Asia/Jakarta)">
+      <span class="clock-label">WIB</span>
+      <span id="clock" class="mono">--:--:--</span>
+      <span id="clock-date" class="clock-date"></span>
+    </div>
+    <div id="source-status" class="source-status" aria-label="Data source status"></div>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Controls">
+    <input id="search" type="search" placeholder="Search markets…  (e.g. SOL, bitcoin, satoshi)" autocomplete="off" aria-label="Search markets">
+    <button id="watchlist-toggle" class="btn" aria-pressed="false" title="Show only starred markets">☆ Watchlist</button>
+    <button id="refresh-btn" class="btn btn-primary" title="Refresh all data now">⟳ Refresh</button>
+    <span id="refresh-state" class="refresh-state mono" aria-live="polite">Loading…</span>
+  </section>
+
+  <section class="panel" aria-label="Perpetuals board">
+    <div class="panel-head">
+      <h2>PERPS <span class="panel-sub">// Drift DLOB + Phoenix · spot fallback labelled</span></h2>
+      <span id="perps-count" class="count mono"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="perps-table" class="board">
+        <thead>
+          <tr>
+            <th class="c-star" aria-label="Watchlist"></th>
+            <th>Market</th>
+            <th class="num">Mark price</th>
+            <th class="num">24h</th>
+            <th class="num">Funding</th>
+            <th class="num">Open interest</th>
+            <th class="num">Vol 24h</th>
+          </tr>
+        </thead>
+        <tbody id="perps-body"></tbody>
+      </table>
+    </div>
+    <p class="note">Mark = Drift DLOB mid-price when live, otherwise spot reference from CoinGecko/Jupiter — the label under each price says which. 24h change is spot-based. Funding / OI / volume 24h show “—”: neither Drift DLOB (order book only) nor Phoenix (spot) publishes them through a public client-side API, and SolScope never invents numbers.</p>
+  </section>
+
+  <section class="panel" aria-label="Prediction markets board">
+    <div class="panel-head">
+      <h2>PREDICTIONS <span class="panel-sub">// Polymarket · top by volume 24h</span></h2>
+      <span id="pred-count" class="count mono"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="pred-table" class="board">
+        <thead>
+          <tr>
+            <th class="c-star" aria-label="Watchlist"></th>
+            <th>Question</th>
+            <th class="num">Yes</th>
+            <th class="num">No</th>
+            <th class="num">Vol 24h</th>
+            <th>Sparkline · 24h</th>
+          </tr>
+        </thead>
+        <tbody id="pred-body"></tbody>
+      </table>
+    </div>
+    <p class="note">Top 10 active, open markets by 24h volume from Polymarket Gamma. Prices are Yes/No probabilities. Sparkline is the Yes-token price history (CLOB, last ~24h).</p>
+  </section>
+
+  <section class="panel" aria-label="Movers radar">
+    <div class="panel-head">
+      <h2>MOVERS RADAR <span class="panel-sub">// biggest 24h moves, both boards</span></h2>
+    </div>
+    <ol id="movers-list" class="movers"></ol>
+    <p id="funding-flag" class="note">Funding: no funding data available from the public client-side APIs used this cycle, so no extreme-funding flags can be raised. (Flag rule, when data exists: |funding| ≥ 0.10% per 8h.)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <strong>Sources</strong>
+      <ul id="source-detail" class="source-detail"></ul>
+    </div>
+    <div>
+      <strong>Honesty policy</strong>
+      <p>Every number on this page comes from a live public API, fetched directly by your browser. A cell the feed cannot fill shows “—”, never a guess. No wallet, no transactions, no account, no backend, no paid keys. Auto-refresh every 30s; each fetch times out after 8s and one dead source never kills the other boards.</p>
+    </div>
+  </div>
+  <p class="foot-line">SolScope · built 6–8 Dec 2026 for the Solana Foundation “Perps and Prediction Markets” hackathon · 100% static, GitHub Pages-ready</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
