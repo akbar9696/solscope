@@ -27,8 +27,9 @@ SolScope is a single-page trading terminal that puts Solana perpetuals and predi
 - Pyth Hermes — price-feed fallback (verified live)
 
 ## Screenshots
-<!-- TODO: add after demo is live: screenshot of perps board + prediction board -->
-- (pending)
+- Live demo verified serving (6 Dec 2026 ~20:10 WIB): https://akbar9696.github.io/solscope/ returns HTTP 200 with the exact shipped files (index.html 4,787 B, app.js 22,608 B, styles.css 8,875 B); Pages status "built".
+- Live data re-verified at the same time: SOL $61.58 (+13.9%), BTC $46,700 (+12.6%), ETH $1,437.80 (+11.9%) via CoinGecko; top Polymarket market "Will Satoshi move any Bitcoin in 2026?" vol24 $8.67M, Yes 5.8%.
+- Screenshot of the rendered page in a real browser: PENDING — no browser available on the build VM. Take one before submitting and attach it here (check: Drift pill status, sparklines drawn, movers radar = 6 items).
 
 ## Notes for the submitter (user)
 - Submit at: https://hackathons.solana.com/hackathons/perps-and-prediction-markets → Register → Submit Project, before Wed 9 Dec 04:00 WIB.
